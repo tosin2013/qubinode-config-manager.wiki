@@ -128,8 +128,45 @@ cat inventory/fedora32_hosts_vars
 ```
 
 ### 3. Configure KVM variables
+This will generate required host files for  [deploy-kvm-vm](https://github.com/Qubinode/deploy-kvm-vm) role that will be used to configure kvm and network.  
+**Using Ansible runner python script** 
 ```
-ansible-playbook  playbooks/qubinode-config-management.yml --extra-vars "configure_kvm_host=true"
+cat >env/extravars<<EOF
+{
+   "admin_user": ${USER},
+   "configure_kvm_host": true
+}
+EOF
+
+# use python3 playbook via ansible runner 
+sudo python3 lib/qubinode_ansible_runner.py  qubinode-config-management.yml
+
+rm env/extravars
+```
+
+**Using Ansible** 
+```
+cat >extra_vars.json<<EOF
+{
+   "admin_user": ${USER},
+   "configure_kvm_host": true,
+}
+EOF
+
+# use ansible playbook command 
+sudo ansible-playbook  playbooks/qubinode-config-management.yml -e "@extra_vars.json" 
+
+rm extra_vars.json
+```
+
+**TESTING: Using Ansible runner API**
+```
+curl -k -i -H "Content-Type: application/json" --data '{"configure_kvm_host": true, "admin_user": "${USER}"}' https://localhost:5001/api/v1/playbooks/qubinode-config-management.yml -X POST
+```
+
+**Result**
+```
+cat inventory/kvm_host.yml 
 ```
 
 # Work in Progress below
