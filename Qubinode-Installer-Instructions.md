@@ -83,9 +83,15 @@ env/passwords
 ```
 
 2. Configure host vars for machine 
-Thhis will generate required host files for 
+This will generate required host files for your VM
+# USing Ansible runner API
 ```
-ansible-playbook  playbooks/qubinode-config-management.yml --extra-vars "collect_generic_info=true"
+curl -k -i -H "Content-Type: application/json" --data '{"collect_generic_info": true}' https://localhost:5001/api/v1/playbooks/qubinode-config-management.yml -X POST
+```
+
+# Using Ansible runner python script 
+```
+sudo ansible-playbook  playbooks/qubinode-config-management.yml --extra-vars "collect_generic_info=true"
 ```
 
 3. Configure KVM variables
