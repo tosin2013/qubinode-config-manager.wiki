@@ -91,6 +91,11 @@ curl -k -i -H "Content-Type: application/json" --data '{"collect_generic_info": 
 
 # Using Ansible runner python script 
 ```
+sudo python3 lib/qubinode_ansible_runner.py qubinode-config-management.yml  --extravars '{"collect_generic_info": true}'
+```
+
+# Using Ansible 
+```
 sudo ansible-playbook  playbooks/qubinode-config-management.yml --extra-vars "collect_generic_info=true"
 ```
 
