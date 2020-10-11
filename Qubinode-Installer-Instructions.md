@@ -83,7 +83,7 @@ env/passwords
 ```
 
 ### 2. Configure host vars for machine 
-This will generate required host files for your VM
+This will generate required host files for your VM  
 **Using Ansible runner API**
 ```
 curl -k -i -H "Content-Type: application/json" --data '{"collect_generic_info": true, "admin_user": "${USER}"}' https://localhost:5001/api/v1/playbooks/qubinode-config-management.yml -X POST
