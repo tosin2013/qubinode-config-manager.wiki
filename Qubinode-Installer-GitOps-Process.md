@@ -14,8 +14,8 @@ vim get_qubinode.sh
 ```
 **cd into qubinode-installer folder** 
 
-**Fork the ansible runner configs repo**
-https://github.com/tosin2013/ansible-runner-configs
+**Fork the ansible runner configs repo**  
+* https://github.com/tosin2013/ansible-runner-configs
 
 **Clone the ansible-runner-configs repo**
 ```
