@@ -1,1 +1,99 @@
-Test
+
+# Qubinode Installer Instructions GitOps Process
+Qubinode is for users wanting to stand up an RHEL based lab environment running on KVM.
+
+## How to run
+**Get the qubinode installer code**
+```
+cd $HOME
+curl -OL https://raw.githubusercontent.com/tosin2013/qubinode-installer/release-2.4.3/lib/get_qubinode.sh
+chmod +x get_qubinode.sh
+# review code 
+vim get_qubinode.sh
+./get_qubinode.sh
+```
+**cd into qubinode-installer folder** 
+
+**Fork the ansible runner configs repo**
+https://github.com/tosin2013/ansible-runner-configs
+
+**Clone the ansible-runner-configs repo**
+```
+git clone https://github.com/yourgithubusername/ansible-runner-configs.git
+```
+**configure_secerts.yml**
+```
+cat >extra_vars.json<<EOF
+{
+   "admin_user": "${USER}",
+   "configure_secerts": true,
+   "rhsm_username": "yourusername",
+   "rhsm_password": "changeme",
+   "rhsm_pass": "changeme",
+   "rhsm_org": "",
+   "rhsm_activationkey": "",
+   "admin_user_password": "changeme",
+   "idm_ssh_user": "yourusername",
+   "idm_dm_pwd": "thisisaveryL0ngpaSSw0rd",
+   "idm_admin_pwd": "changeme"
+}
+EOF
+# example url request 
+curl -k -i -H "Content-Type: application/json" --data '@extra_vars.json' https://localhost:5001/api/v1/playbooks/qubinode-config-management.yml -X POST
+
+rm extra_vars.json
+```
+
+**Configure Machine Variables** 
+```
+curl -k -i -H "Content-Type: application/json" --data '@ansible-runner-configs/system_vars/server1/rhel8_host_vars' https://localhost:5001/api/v1/playbooks/qubinode-config-management.yml -X POST
+```
+
+**Configure variables for KVM deployment**
+```
+curl -k -i -H "Content-Type: application/json" --data '@ansible-runner-configs/kvm_vars/server1' https://localhost:5001/api/v1/playbooks/qubinode-config-management.yml -X POST
+```
+
+**Copy qcow image to qubinode installer folder**
+```
+scp rhel-8.2-x86_64-kvm.qcow2 admin@yourip:/home/admin/qubinode-installer
+```
+**Deploy KVM host using ansible runner**
+```
+export ANSIBLE_CONFIG="/home/admin/qubinode-installer/ansible.cfg"
+sudo -E  python3 lib/qubinode_ansible_runner.py setup_kvmhost.yml
+```
+
+**Copy qcow to /var/lib/libvirt/images**
+```
+sudo cp rhel-8.2-x86_64-kvm.qcow2 /var/lib/libvirt/images/
+```
+**Configure IDM server Variables**
+*Server 3 contains static ip example*
+```
+curl -k -i -H "Content-Type: application/json" --data '@ansible-runner-configs/dns_vars/server1' https://localhost:5001/api/v1/playbooks/qubinode-config-management.yml -X POST
+```
+
+**Verify variables**
+```
+cat project/host_vars/idm_dns.yml
+```
+
+**Deploy IDM Server**
+```
+sudo -E  python3 lib/qubinode_ansible_runner.py idm_vm_deployment.yml
+sudo -E  python3 lib/qubinode_ansible_runner.py idm_server.yml
+```
+
+**Delete IDM Server**
+```
+sudo -E  python3 lib/qubinode_ansible_runner.py idm_vm_deployment.yml --extravars '{"vm_teardown": true}'
+```
+
+
+
+
+
+
+
+
