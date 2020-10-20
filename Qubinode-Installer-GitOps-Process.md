@@ -85,12 +85,15 @@ sudo -E  python3 lib/qubinode_ansible_runner.py idm_vm_deployment.yml
 sudo -E  python3 lib/qubinode_ansible_runner.py idm_server.yml
 ```
 
-**Delete IDM Server**
+**Optional: Delete IDM Server**
 ```
 sudo -E  python3 lib/qubinode_ansible_runner.py idm_vm_deployment.yml --extravars '{"vm_teardown": true}'
 ```
 
-
+**Create variables for rhel8 vm**
+```
+curl -k -i -H "Content-Type: application/json" --data '@qubinode-configs/vm_vars/rhel8_example' https://localhost:5001/api/v1/playbooks/qubinode-config-management.yml -X POST
+```
 
 
 
