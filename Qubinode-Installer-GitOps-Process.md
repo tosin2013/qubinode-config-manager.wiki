@@ -95,6 +95,25 @@ sudo -E  python3 lib/qubinode_ansible_runner.py idm_vm_deployment.yml --extravar
 curl -k -i -H "Content-Type: application/json" --data '@qubinode-configs/vm_vars/rhel8_example' https://localhost:5001/api/v1/playbooks/qubinode-config-management.yml -X POST
 ```
 
+**Test variables**
+```
+cat playbooks/host_vars/rhel8_example.yml 
+```
+
+**Deploy VM**
+```
+sudo -E python3 lib/qubinode_ansible_runner.py  rhel.yml --extravars '{ "rhel_name": "rhel8_example"}'
+```
+
+**Option to delete VM**
+```
+sudo -E  python3 lib/qubinode_ansible_runner.py  rhel.yml --extravars '{"rhel_name": "rhel8_example", "vm_teardown": true} '
+```
+
+# To-Do Test KVM curl command
+```
+curl -k -i -H "Content-Type: application/json" --data '{"configure_kvm_host": true, "admin_user": "admin"}' https://localhost:5001/api/v1/playbooks/qubinode-config-management.yml -X POST
+```
 
 
 
