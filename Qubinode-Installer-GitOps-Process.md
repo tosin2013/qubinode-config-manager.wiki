@@ -110,11 +110,16 @@ sudo -E python3 lib/qubinode_ansible_runner.py  rhel.yml --extravars '{ "rhel_na
 sudo -E  python3 lib/qubinode_ansible_runner.py  rhel.yml --extravars '{"rhel_name": "rhel8_example", "vm_teardown": true} '
 ```
 
-# To-Do Test KVM curl command
+## To-Do Test KVM curl command
 ```
 curl -k -i -H "Content-Type: application/json" --data '{"configure_kvm_host": true, "admin_user": "admin"}' https://localhost:5001/api/v1/playbooks/qubinode-config-management.yml -X POST
 ```
 
+### known issues
+if python script fails run the following below
+```
+rm env/extravars 
+```
 
 
 
