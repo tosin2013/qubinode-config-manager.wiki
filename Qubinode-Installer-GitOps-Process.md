@@ -53,6 +53,12 @@ curl -k -i -H "Content-Type: application/json" --data '@ansible-runner-configs/s
 ```
 curl -k -i -H "Content-Type: application/json" --data '@ansible-runner-configs/kvm_vars/server1' https://localhost:5001/api/v1/playbooks/qubinode-config-management.yml -X POST
 ```
+**Copy qcow images to /var/lib/libvirt/images**
+```
+sudo cp rhel-8.2-x86_64-kvm.qcow2 /var/lib/libvirt/images/
+sudo cp Fedora-Cloud-Base-32-1.6.x86_64.qcow2 /var/lib/libvirt/images/
+sudo cp CentOS-8-GenericCloud-8.2.2004-20200611.2.x86_64.qcow2 /var/lib/libvirt/images/
+```
 
 **Copy qcow images to qubinode installer folder**
 ```
@@ -72,12 +78,7 @@ curl -OL https://download-ib01.fedoraproject.org/pub/fedora/linux/releases/32/Cl
 curl -OL https://cloud.centos.org/centos/8/x86_64/images/CentOS-8-GenericCloud-8.2.2004-20200611.2.x86_64.qcow2
 ```
 
-**Copy qcow images to /var/lib/libvirt/images**
-```
-sudo cp rhel-8.2-x86_64-kvm.qcow2 /var/lib/libvirt/images/
-sudo cp Fedora-Cloud-Base-32-1.6.x86_64.qcow2 /var/lib/libvirt/images/
-sudo cp CentOS-8-GenericCloud-8.2.2004-20200611.2.x86_64.qcow2 /var/lib/libvirt/images/
-```
+
 **Configure IDM server Variables**
 *Server 3 contains static ip example*
 ```
