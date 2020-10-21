@@ -54,9 +54,10 @@ curl -k -i -H "Content-Type: application/json" --data '@ansible-runner-configs/s
 curl -k -i -H "Content-Type: application/json" --data '@ansible-runner-configs/kvm_vars/server1' https://localhost:5001/api/v1/playbooks/qubinode-config-management.yml -X POST
 ```
 
-**Copy qcow image to qubinode installer folder**
+**Copy qcow images to qubinode installer folder**
 ```
 scp rhel-8.2-x86_64-kvm.qcow2 admin@yourip:/home/admin/qubinode-installer
+scp Fedora-Cloud-Base-32-1.6.x86_64.qcow2 admin@yourip:/home/admin/qubinode-installer
 ```
 **Deploy KVM host using ansible runner**
 ```
@@ -64,9 +65,10 @@ export ANSIBLE_CONFIG="/home/admin/qubinode-installer/ansible.cfg"
 sudo -E  python3 lib/qubinode_ansible_runner.py setup_kvmhost.yml
 ```
 
-**Copy qcow to /var/lib/libvirt/images**
+**Copy qcow images to /var/lib/libvirt/images**
 ```
 sudo cp rhel-8.2-x86_64-kvm.qcow2 /var/lib/libvirt/images/
+sudo cp Fedora-Cloud-Base-32-1.6.x86_64.qcow2 /var/lib/libvirt/images/
 ```
 **Configure IDM server Variables**
 *Server 3 contains static ip example*
