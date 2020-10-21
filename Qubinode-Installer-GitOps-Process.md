@@ -2,6 +2,8 @@
 # Qubinode Installer Instructions GitOps Process
 Qubinode is for users wanting to stand up an RHEL based lab environment running on KVM.
 
+[GitHub](https://github.com/Qubinode/qubinode-installer)
+
 ## How to run
 **Get the qubinode installer code**
 ```
