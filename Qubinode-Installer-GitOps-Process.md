@@ -92,7 +92,7 @@ sudo -E  python3 lib/qubinode_ansible_runner.py idm_vm_deployment.yml --extravar
 
 **Create variables for rhel8 vm**
 ```
-curl -k -i -H "Content-Type: application/json" --data '@qubinode-configs/vm_vars/rhel8_example' https://localhost:5001/api/v1/playbooks/qubinode-config-management.yml -X POST
+curl -k -i -H "Content-Type: application/json" --data '@ansible-runner-configs/vm_vars/rhel8_example' https://localhost:5001/api/v1/playbooks/qubinode-config-management.yml -X POST
 ```
 
 **Test variables**
@@ -108,6 +108,26 @@ sudo -E python3 lib/qubinode_ansible_runner.py  rhel.yml --extravars '{ "rhel_na
 **Option to delete VM**
 ```
 sudo -E  python3 lib/qubinode_ansible_runner.py  rhel.yml --extravars '{"rhel_name": "rhel8_example", "vm_teardown": true} '
+```
+
+**Create variables for Fedora 32 vm**
+```
+curl -k -i -H "Content-Type: application/json" --data 'ansible-runner-configs/vm_vars/fedora32_example' https://localhost:5001/api/v1/playbooks/qubinode-config-management.yml -X POST
+```
+
+**Test variables**
+```
+cat playbooks/host_vars/fedora32_example.yml 
+```
+
+**Deploy VM**
+```
+sudo -E python3 lib/qubinode_ansible_runner.py  rhel.yml --extravars '{ "rhel_name": "fedora32_example"}'
+```
+
+**Option to delete VM**
+```
+sudo -E  python3 lib/qubinode_ansible_runner.py  rhel.yml --extravars '{"rhel_name": "fedora32_example", "vm_teardown": true} '
 ```
 
 ## To-Do 
