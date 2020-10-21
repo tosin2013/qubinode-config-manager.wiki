@@ -66,7 +66,7 @@ export ANSIBLE_CONFIG="/home/admin/qubinode-installer/ansible.cfg"
 sudo -E  python3 lib/qubinode_ansible_runner.py setup_kvmhost.yml
 ```
 **Downoad qcow images**
-RHEL IMAGE: 
+RHEL IMAGE: https://access.cdn.redhat.com/content/origin/files/sha256/8e/8e34e57feb68d19ba9ffbefcd3f662b1a3437c9f7d811449c5ad452adda64384/rhel-8.2-x86_64-kvm.qcow2
 ```
 curl -OL https://download-ib01.fedoraproject.org/pub/fedora/linux/releases/32/Cloud/x86_64/images/Fedora-Cloud-Base-32-1.6.x86_64.qcow2
 curl -OL https://cloud.centos.org/centos/8/x86_64/images/CentOS-8-GenericCloud-8.2.2004-20200611.2.x86_64.qcow2
