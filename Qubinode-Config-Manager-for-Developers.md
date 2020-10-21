@@ -1,10 +1,6 @@
-# Qubinode Installer Instructions for Developers
+# Qubinode Config Manager for Developers
 
-## Qubinode Installer
-Qubinode is for users wanting to stand up an RHEL based lab environment running on KVM.
-
-[GitHub](https://github.com/Qubinode/qubinode-installer)
-
+Below are example functions you can create using qubinode config manager.
 
 ### 1. start with the configure_secerts.yml 
 
