@@ -159,6 +159,16 @@ sudo -E python3 lib/qubinode_ansible_runner.py  deploy_vm.yml --extravars '{ "ge
 ```
 sudo -E  python3 lib/qubinode_ansible_runner.py  deploy_vm.yml --extravars '{"generic_name": "centos8_example", "vm_teardown": true}'
 ```
+## Result 
+```
+ $ sudo virsh list 
+ Id    Name                           State
+----------------------------------------------------
+ 19    qbn-dns01                      running
+ 39    rhel8_example                  running
+ 51    fedora32_example               running
+ 54    centos8_example                running
+```
 
 ## To-Do 
 Test KVM curl command
@@ -166,11 +176,6 @@ Test KVM curl command
 curl -k -i -H "Content-Type: application/json" --data '{"configure_kvm_host": true, "admin_user": "admin"}' https://localhost:5001/api/v1/playbooks/qubinode-config-management.yml -X POST
 ```
 
-### known issues
-if python script fails run the following below
-```
-rm env/extravars 
-```
 
 
 
