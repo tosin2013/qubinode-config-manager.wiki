@@ -65,7 +65,7 @@ scp CentOS-8-GenericCloud-8.2.2004-20200611.2.x86_64.qcow2  admin@yourip:/home/a
 export ANSIBLE_CONFIG="/home/admin/qubinode-installer/ansible.cfg"
 sudo -E  python3 lib/qubinode_ansible_runner.py setup_kvmhost.yml
 ```
-**Downoad qcow images**
+**Downoad qcow images**  
 RHEL IMAGE: https://access.redhat.com/downloads/content/479/ver=/rhel---8/8.2/x86_64/product-software
 ```
 curl -OL https://download-ib01.fedoraproject.org/pub/fedora/linux/releases/32/Cloud/x86_64/images/Fedora-Cloud-Base-32-1.6.x86_64.qcow2
