@@ -122,12 +122,12 @@ cat playbooks/host_vars/fedora32_example.yml
 
 **Deploy VM**
 ```
-sudo -E python3 lib/qubinode_ansible_runner.py  rhel.yml --extravars '{ "rhel_name": "fedora32_example"}'
+sudo -E python3 lib/qubinode_ansible_runner.py  deploy_vm.yml --extravars '{ "generic_name": "fedora32_example"}'
 ```
 
 **Option to delete VM**
 ```
-sudo -E  python3 lib/qubinode_ansible_runner.py  rhel.yml --extravars '{"rhel_name": "fedora32_example", "vm_teardown": true} '
+sudo -E  python3 lib/qubinode_ansible_runner.py  deploy_vm.yml --extravars '{"generic_name": "fedora32_example", "vm_teardown": true}'
 ```
 
 ## To-Do 
