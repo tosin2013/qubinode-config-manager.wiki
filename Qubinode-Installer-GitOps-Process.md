@@ -169,6 +169,32 @@ sudo -E  python3 lib/qubinode_ansible_runner.py  deploy_vm.yml --extravars '{"ge
  51    fedora32_example               running
  54    centos8_example                running
 ```
+## VM inventory result 
+```
+cat inventory/hosts 
+all:
+  children:
+    qbn-dns01:
+      hosts:
+        qbn-dns01:
+          ansible_host: 192.168.1.10
+          ansible_user: admin
+    rhel8_example:
+      hosts:
+        rhel8_example:
+          ansible_host: 192.168.1.11
+          ansible_user: admin
+    fedora32_example:
+      hosts:
+        fedora32_example:
+          ansible_host: 192.168.1.12
+          ansible_user: admin
+    centos8_example:
+      hosts:
+        centos8_example:
+          ansible_host: 192.168.1.13
+          ansible_user: admin
+```
 
 ## To-Do 
 Test KVM curl command
