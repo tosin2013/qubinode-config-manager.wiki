@@ -58,17 +58,25 @@ curl -k -i -H "Content-Type: application/json" --data '@ansible-runner-configs/k
 ```
 scp rhel-8.2-x86_64-kvm.qcow2 admin@yourip:/home/admin/qubinode-installer
 scp Fedora-Cloud-Base-32-1.6.x86_64.qcow2 admin@yourip:/home/admin/qubinode-installer
+scp CentOS-8-GenericCloud-8.2.2004-20200611.2.x86_64.qcow2  admin@yourip:/home/admin/qubinode-installer
 ```
 **Deploy KVM host using ansible runner**
 ```
 export ANSIBLE_CONFIG="/home/admin/qubinode-installer/ansible.cfg"
 sudo -E  python3 lib/qubinode_ansible_runner.py setup_kvmhost.yml
 ```
+**Downoad qcow images**
+RHEL IMAGE: 
+```
+curl -OL https://download-ib01.fedoraproject.org/pub/fedora/linux/releases/32/Cloud/x86_64/images/Fedora-Cloud-Base-32-1.6.x86_64.qcow2
+curl -OL https://cloud.centos.org/centos/8/x86_64/images/CentOS-8-GenericCloud-8.2.2004-20200611.2.x86_64.qcow2
+```
 
 **Copy qcow images to /var/lib/libvirt/images**
 ```
 sudo cp rhel-8.2-x86_64-kvm.qcow2 /var/lib/libvirt/images/
 sudo cp Fedora-Cloud-Base-32-1.6.x86_64.qcow2 /var/lib/libvirt/images/
+sudo cp CentOS-8-GenericCloud-8.2.2004-20200611.2.x86_64.qcow2 /var/lib/libvirt/images/
 ```
 **Configure IDM server Variables**
 *Server 3 contains static ip example*
@@ -130,6 +138,26 @@ sudo -E python3 lib/qubinode_ansible_runner.py  deploy_vm.yml --extravars '{ "ge
 **Option to delete VM**
 ```
 sudo -E  python3 lib/qubinode_ansible_runner.py  deploy_vm.yml --extravars '{"generic_name": "fedora32_example", "vm_teardown": true}'
+```
+
+**Create variables for CentOS 8 vm**
+```
+curl -k -i -H "Content-Type: application/json" --data 'ansible-runner-configs/vm_vars/centos8_example' https://localhost:5001/api/v1/playbooks/qubinode-config-management.yml -X POST
+```
+
+**Test variables**
+```
+cat playbooks/host_vars/centos8_example.yml 
+```
+
+**Deploy VM**
+```
+sudo -E python3 lib/qubinode_ansible_runner.py  deploy_vm.yml --extravars '{ "generic_name": "centos8_example"}'
+```
+
+**Option to delete VM**
+```
+sudo -E  python3 lib/qubinode_ansible_runner.py  deploy_vm.yml --extravars '{"generic_name": "centos8_example", "vm_teardown": true}'
 ```
 
 ## To-Do 
