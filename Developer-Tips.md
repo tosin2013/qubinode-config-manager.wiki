@@ -10,6 +10,6 @@ sudo -E  python3 lib/qubinode_ansible_runner.py qubinode-config-management.yml
 
 Get status of job
 ```
-JOBID=$(curl -k -i -H "Content-Type: application/json" --data '@qubinode-configs/system_vars/supermicro/rhel8_host_vars' https://localhost:5001/api/v1/playbooks/qubinode-config-management.yml -X POST)
+curl -k -i -H "Content-Type: application/json" --data '@qubinode-configs/system_vars/supermicro/rhel8_host_vars' https://localhost:5001/api/v1/playbooks/qubinode-config-management.yml -X POST > jobid
 curl -k -s https://localhost:5001/api/v1/playbooks/$(cat jobid | tr -d '"') | jq .
 ```
